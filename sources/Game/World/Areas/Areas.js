@@ -38,6 +38,13 @@ export class Areas
         
         for(const child of model)
         {
+            // The inherited career timeline is not part of BYSHO. Keep the rest of the driving world intact.
+            if(child.name.startsWith('career'))
+            {
+                child.visible = false
+                continue
+            }
+
             for(const [ name, AreaClass ] of list)
             {
                 if(child.name.startsWith(name))
