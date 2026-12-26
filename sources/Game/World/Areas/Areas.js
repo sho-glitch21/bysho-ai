@@ -2,7 +2,6 @@ import { Game } from '../../Game.js'
 import { AltarArea } from './AltarArea.js'
 import { CookieArea } from './CookieArea.js'
 import { LandingArea } from './LandingArea.js'
-import { ProjectsArea } from './ProjectsArea.js'
 import { LabArea } from './LabArea.js'
 import { SocialArea } from './SocialArea.js'
 import { ToiletArea } from './ToiletArea.js'
@@ -28,7 +27,6 @@ export class Areas
             [ 'cookie', CookieArea ],
             [ 'lab', LabArea ],
             [ 'landing', LandingArea ],
-            [ 'projects', ProjectsArea ],
             [ 'social', SocialArea ],
             [ 'toilet', ToiletArea ],
             [ 'timeMachine', TimeMachineArea ],
@@ -38,8 +36,8 @@ export class Areas
         
         for(const child of model)
         {
-            // The inherited career timeline is not part of BYSHO. Keep the rest of the driving world intact.
-            if(child.name.startsWith('career'))
+            // Remove inherited career and client-project displays from the BYSHO experience.
+            if(child.name.startsWith('career') || child.name.startsWith('projects'))
             {
                 child.visible = false
                 continue
@@ -73,8 +71,6 @@ export class Areas
         //     if(this.lab.frustum.isIn)
         //         i++
         //     if(this.landing.frustum.isIn)
-        //         i++
-        //     if(this.projects.frustum.isIn)
         //         i++
         //     if(this.social.frustum.isIn)
         //         i++
