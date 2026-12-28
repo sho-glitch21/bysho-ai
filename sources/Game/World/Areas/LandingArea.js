@@ -31,7 +31,7 @@ export class LandingArea extends Area
         if(references.length === 0)
             return
 
-        // Start from the original landing-letter objects and their colliders.
+        // Start from the existing landing-letter objects and their colliders.
         // We keep their footprint/orientation as our reference, but rebuild the
         // visible lettering as separate physical characters.
         const bounds = new THREE.Box3()
@@ -50,7 +50,7 @@ export class LandingArea extends Area
                 object.physical.body.setEnabled(false)
                 // These source bodies are no longer part of the active object
                 // system. Remove the physical handle so Game.reset() cannot
-                // resurrect the original Bruno letters.
+                // resurrect the original source lettering.
                 object.physical = null
             }
 
