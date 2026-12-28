@@ -36,7 +36,7 @@ export class Areas
         
         for(const child of model)
         {
-            // Remove inherited career and client-project displays from the BYSHO experience.
+            // Keep legacy career and project model groups out of the BYSHO experience.
             if(child.name.startsWith('career') || child.name.startsWith('projects'))
             {
                 child.visible = false
@@ -61,8 +61,6 @@ export class Areas
         //     if(this.behindTheScene.frustum.isIn)
         //         i++
         //     if(this.bowling.frustum.isIn)
-        //         i++
-        //     if(this.career.frustum.isIn)
         //         i++
         //     if(this.circuit.frustum.isIn)
         //         i++
