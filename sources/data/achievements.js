@@ -1,5 +1,4 @@
 import labData from './lab.js'
-import projectsData from './projects.js'
 
 export default
 [
@@ -13,14 +12,7 @@ export default
         'areas',
         'Traveler',
         'Explore every area.',
-        13,
-        true // Unique
-    ],
-    [
-        'projects',
-        'Builder mode.',
-        'Explore every project in the <strong>projects</strong> area.',
-        projectsData.length,
+        11,
         true // Unique
     ],
     [
