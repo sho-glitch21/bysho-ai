@@ -1,8 +1,8 @@
-# BYSHO — Interactive Portfolio
+# BYSHO
 
-An interactive 3D portfolio and creative playground for BYSHO.
+A personal interactive playground. A little corner of the internet for style, fitness, music, humour, experiments and whatever catches Sho's attention.
 
-This project is built on top of the open-source Bruno Simon Folio 2025 foundation, released under the MIT license. The runtime, physics, rendering architecture and many production assets remain part of that upstream foundation; the experience is being rebranded and reimagined as BYSHO.
+The experience keeps its existing 3D driving foundation while its identity, content and interactions are being reworked into something unmistakably BYSHO.
 
 ## Setup
 
@@ -25,16 +25,14 @@ The production output is generated in `dist/`.
 
 ## Direction
 
-BYSHO is being developed as an interactive world rather than a conventional résumé:
+BYSHO is a personal entertainment universe, not a résumé, professional portfolio, consulting site or corporate landing page.
 
-- creative technology
-- AI and data
-- visual experiments
-- BYSHO originals and experiments
-- future builds
+- Style, grooming and fashion
+- Fitness and the gym
+- Music and listening experiences
+- Humour, odd interests and random discoveries
+- Personal archives and interactive experiments
 
-## Credits & license
+## Third-party notices
 
-The original Folio 2025 project is by Bruno Simon and is licensed under the MIT license. The original license is retained in `license.md`.
-
-This repository is a BYSHO fork/reworking of that open-source foundation.
+This project uses open-source software and assets. Required copyright notices and licence terms are retained in `license.md` and in the applicable third-party notices. They are preserved to comply with their licences.

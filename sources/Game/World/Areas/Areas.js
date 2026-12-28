@@ -2,9 +2,7 @@ import { Game } from '../../Game.js'
 import { AltarArea } from './AltarArea.js'
 import { CookieArea } from './CookieArea.js'
 import { LandingArea } from './LandingArea.js'
-import { ProjectsArea } from './ProjectsArea.js'
 import { LabArea } from './LabArea.js'
-import { CareerArea } from './CareerArea.js'
 import { SocialArea } from './SocialArea.js'
 import { ToiletArea } from './ToiletArea.js'
 import { BowlingArea } from './BowlingArea.js'
@@ -25,12 +23,10 @@ export class Areas
             [ 'altar', AltarArea ],
             [ 'behindTheScene', BehindTheSceneArea ],
             [ 'bowling', BowlingArea ],
-            [ 'career', CareerArea ],
             [ 'circuit', CircuitArea ],
             [ 'cookie', CookieArea ],
             [ 'lab', LabArea ],
             [ 'landing', LandingArea ],
-            [ 'projects', ProjectsArea ],
             [ 'social', SocialArea ],
             [ 'toilet', ToiletArea ],
             [ 'timeMachine', TimeMachineArea ],
@@ -40,6 +36,13 @@ export class Areas
         
         for(const child of model)
         {
+            // Keep legacy career and project model groups out of the BYSHO experience.
+            if(child.name.startsWith('career') || child.name.startsWith('projects'))
+            {
+                child.visible = false
+                continue
+            }
+
             for(const [ name, AreaClass ] of list)
             {
                 if(child.name.startsWith(name))
@@ -59,8 +62,6 @@ export class Areas
         //         i++
         //     if(this.bowling.frustum.isIn)
         //         i++
-        //     if(this.career.frustum.isIn)
-        //         i++
         //     if(this.circuit.frustum.isIn)
         //         i++
         //     if(this.cookie.frustum.isIn)
@@ -68,8 +69,6 @@ export class Areas
         //     if(this.lab.frustum.isIn)
         //         i++
         //     if(this.landing.frustum.isIn)
-        //         i++
-        //     if(this.projects.frustum.isIn)
         //         i++
         //     if(this.social.frustum.isIn)
         //         i++
