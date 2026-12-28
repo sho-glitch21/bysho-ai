@@ -41,14 +41,23 @@
     <link rel="preload" href="/intro/sound.ktx" as="fetch" crossorigin>
     <link rel="preload" href="/palette.ktx" as="fetch" crossorigin>
     
-    <!-- Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JMSN30BQ5J"></script>
+    <!-- Analytics: only load when a measurement ID is configured. -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+        (() => {
+            const analyticsTag = '%VITE_ANALYTICS_TAG%';
+            if(!analyticsTag || analyticsTag === '%VITE_ANALYTICS_TAG%')
+                return;
 
-        gtag('config', '%VITE_ANALYTICS_TAG%');
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', analyticsTag);
+
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(analyticsTag);
+            document.head.appendChild(script);
+        })();
     </script>
 </head>
 <body>
@@ -226,10 +235,10 @@
                             <div class="content-inner">
                                 <div class="title">BYSHO</div>
                                 <p class="text">Welcome.</p>
-                                <p class="text">I'm <strong>Sho</strong>. This is my corner of the internet: style, fitness, music, humour and whatever catches my attention.</p>
-                                <p class="text">Take the car for a spin, explore the world and follow whatever looks interesting. Some things are hidden.</p>
-                                <p class="text">No résumé. No corporate pitch. Just things I like, things I make, and things worth exploring.</p>
-                                <p class="text">Stay curious. Don't take the internet too seriously.</p>
+                                <p class="text">I'm <strong>Sho</strong>. I started with technology, but curiosity kept taking me somewhere new.</p>
+                                <p class="text">Explore the world. Follow the clues. Some of the important parts of the story are hidden.</p>
+                                <p class="text">Technology is only a tool. Curiosity decides what it becomes.</p>
+                                <p class="text">And remember: you're not loyal to a technology. You're loyal to curiosity.</p>
                             </div>
                         </div>
 
