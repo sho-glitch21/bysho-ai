@@ -60,7 +60,7 @@ export class TimeMachineArea extends Area
     setTV()
     {
         const screenMesh = this.references.items.get('screen')[0]
-        screenMesh.material = new THREE.MeshBasicNodeMaterial({ color: 0x15111b })
+        screenMesh.material = new THREE.MeshBasicNodeMaterial({ color: 0x0b0d0f })
 
     }
 
