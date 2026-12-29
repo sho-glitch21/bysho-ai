@@ -215,6 +215,7 @@ export class Audio
                 }
 
                 this.playlist.current.sound.play()
+                this.playlist.updateDisplay()
 
                 // Notification
                 const html = /* html */`
@@ -246,7 +247,91 @@ export class Audio
             }
 
             this.playlist.current.sound.play()
+            this.playlist.updateDisplay()
+            this.playlist.isPlaying = true
         }
+
+        // BYSHO Radio: compact controls for the existing, bundled playlist.
+        this.playlist.isPlaying = false
+        this.playlist.updateDisplay = () =>
+        {
+            const current = this.playlist.current
+            const title = document.querySelector('.bysho-radio-track')
+            const status = document.querySelector('.bysho-radio-status')
+            const playButton = document.querySelector('.bysho-radio-play')
+            if(title)
+                title.textContent = current ? current.name.replace(/\\.mp3$/i, '') : 'Choose your soundtrack'
+            if(status)
+                status.textContent = this.playlist.isPlaying ? 'NOW PLAYING' : 'BYSHO RADIO'
+            if(playButton)
+                playButton.textContent = this.playlist.isPlaying ? 'Ⅱ' : '▶'
+        }
+
+        if(!document.querySelector('.bysho-radio'))
+        {
+            const radio = document.createElement('section')
+            radio.className = 'bysho-radio'
+            radio.setAttribute('aria-label', 'BYSHO Radio player')
+            radio.innerHTML = `
+                <style>
+                    .bysho-radio{position:fixed;z-index:30;right:22px;bottom:22px;width:min(310px,calc(100vw - 28px));padding:14px 16px 13px;background:rgba(12,14,15,.94);border:1px solid rgba(215,255,98,.38);border-radius:13px;color:#f4f5ef;box-shadow:0 12px 42px rgba(0,0,0,.38);backdrop-filter:blur(16px);font-family:Nunito,sans-serif}
+                    .bysho-radio-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}
+                    .bysho-radio-status{font-size:9px;letter-spacing:.19em;color:#d7ff62;font-weight:900}
+                    .bysho-radio-mark{font-size:10px;letter-spacing:.12em;opacity:.55}
+                    .bysho-radio-track{font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:12px}
+                    .bysho-radio-controls{display:flex;align-items:center;gap:8px}
+                    .bysho-radio-controls button{width:34px;height:32px;border:1px solid rgba(255,255,255,.2);border-radius:7px;color:#f4f5ef;font-size:13px;cursor:pointer}
+                    .bysho-radio-controls .bysho-radio-play{background:#d7ff62;color:#10130a;border-color:#d7ff62;font-weight:900}
+                    .bysho-radio-hint{font-size:9px;opacity:.48;margin-left:auto;letter-spacing:.04em}
+                    @media(max-width:520px){.bysho-radio{right:14px;bottom:14px}}
+                </style>
+                <div class="bysho-radio-top"><span class="bysho-radio-status">BYSHO RADIO</span><span class="bysho-radio-mark">TUNE IN</span></div>
+                <div class="bysho-radio-track">Choose your soundtrack</div>
+                <div class="bysho-radio-controls">
+                    <button class="bysho-radio-prev" type="button" aria-label="Previous track">|◀</button>
+                    <button class="bysho-radio-play" type="button" aria-label="Play radio">▶</button>
+                    <button class="bysho-radio-next" type="button" aria-label="Next track">▶|</button>
+                    <span class="bysho-radio-hint">SOUND ON REQUEST</span>
+                </div>`
+            document.body.appendChild(radio)
+            radio.querySelector('.bysho-radio-play').addEventListener('click', () =>
+            {
+                if(this.playlist.isPlaying && this.playlist.current)
+                {
+                    this.playlist.current.sound.pause()
+                    this.playlist.isPlaying = false
+                }
+                else
+                {
+                    if(!this.playlist.current)
+                        this.playlist.current = this.playlist.songs[this.playlist.index]
+                    if(!this.playlist.current.loaded)
+                    {
+                        this.playlist.current.loaded = true
+                        this.playlist.current.sound.load()
+                    }
+                    this.playlist.current.sound.play()
+                    this.playlist.isPlaying = true
+                }
+                this.playlist.updateDisplay()
+            })
+            radio.querySelector('.bysho-radio-next').addEventListener('click', () =>
+            {
+                if(this.playlist.current)
+                    this.playlist.current.sound.stop()
+                this.playlist.isPlaying = false
+                this.playlist.next()
+            })
+            radio.querySelector('.bysho-radio-prev').addEventListener('click', () =>
+            {
+                if(this.playlist.current)
+                    this.playlist.current.sound.stop()
+                this.playlist.index = (this.playlist.index - 2 + this.playlist.songs.length) % this.playlist.songs.length
+                this.playlist.isPlaying = false
+                this.playlist.next()
+            })
+        }
+        this.playlist.updateDisplay()
 
         if(import.meta.env.VITE_MUSIC)
         {
