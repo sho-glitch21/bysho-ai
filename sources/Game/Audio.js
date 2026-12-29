@@ -211,10 +211,12 @@ export class Audio
 
                 if(!this.playlist.current.loaded)
                 {
+                    this.playlist.current.loaded = true
                     this.playlist.current.sound.load()
                 }
 
                 this.playlist.current.sound.play()
+                this.playlist.isPlaying = true
                 this.playlist.updateDisplay()
 
                 // Notification
@@ -243,6 +245,7 @@ export class Audio
 
             if(!this.playlist.current.loaded)
             {
+                this.playlist.current.loaded = true
                 this.playlist.current.sound.load()
             }
 
@@ -260,7 +263,7 @@ export class Audio
             const status = document.querySelector('.bysho-radio-status')
             const playButton = document.querySelector('.bysho-radio-play')
             if(title)
-                title.textContent = current ? current.name.replace(/\\.mp3$/i, '') : 'Choose your soundtrack'
+                title.textContent = current ? current.name.replace(/\.mp3$/i, '') : 'Choose your soundtrack'
             if(status)
                 status.textContent = this.playlist.isPlaying ? 'NOW PLAYING' : 'BYSHO RADIO'
             if(playButton)
