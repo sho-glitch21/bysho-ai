@@ -13,11 +13,73 @@ export class Intro
         const respawn = this.game.respawns.getDefault()
         this.center = respawn.position.clone()
 
+        this.setLaunchStage()
         this.setCircle()
         this.setLabel()
 
         this.update = this.update.bind(this)
         this.game.ticker.events.on('tick', this.update, 8)
+    }
+
+    setLaunchStage()
+    {
+        this.launchStage = new THREE.Group()
+        this.launchStage.name = 'BYSHO Launch Stage'
+        this.launchStage.position.set(this.center.x, 0, this.center.z)
+
+        const graphite = new THREE.MeshStandardMaterial({
+            color: 0x171b1d,
+            metalness: 0.82,
+            roughness: 0.28
+        })
+        const dark = new THREE.MeshStandardMaterial({
+            color: 0x090b0d,
+            metalness: 0.55,
+            roughness: 0.34
+        })
+        const lime = new THREE.MeshBasicMaterial({
+            color: 0xd7ff62,
+            toneMapped: false
+        })
+
+        const base = new THREE.Mesh(
+            new THREE.CylinderGeometry(4.15, 4.35, 0.28, 96),
+            dark
+        )
+        base.position.y = -0.18
+        base.receiveShadow = true
+        base.castShadow = true
+        this.launchStage.add(base)
+
+        const deck = new THREE.Mesh(
+            new THREE.CylinderGeometry(3.95, 4.1, 0.12, 96),
+            graphite
+        )
+        deck.position.y = 0.02
+        deck.receiveShadow = true
+        deck.castShadow = true
+        this.launchStage.add(deck)
+
+        const outerRing = new THREE.Mesh(
+            new THREE.TorusGeometry(4.08, 0.035, 10, 128),
+            lime
+        )
+        outerRing.rotation.x = -Math.PI * 0.5
+        outerRing.position.y = 0.105
+        this.launchStage.add(outerRing)
+
+        const innerRing = new THREE.Mesh(
+            new THREE.TorusGeometry(3.72, 0.012, 8, 128),
+            lime
+        )
+        innerRing.rotation.x = -Math.PI * 0.5
+        innerRing.position.y = 0.09
+        innerRing.material = lime.clone()
+        innerRing.material.opacity = 0.38
+        innerRing.material.transparent = true
+        this.launchStage.add(innerRing)
+
+        this.game.scene.add(this.launchStage)
     }
 
     setLabel()
@@ -316,6 +378,7 @@ export class Intro
     destroy()
     {
         this.label.removeFromParent()
+        this.launchStage?.removeFromParent()
 
         // Geometries
         this.circle.mesh.geometry.dispose()
