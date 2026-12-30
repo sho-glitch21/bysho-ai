@@ -11,7 +11,7 @@ export class PhysicsVehicle
 
         this.events = new Events()
 
-        this.steeringAmplitude = 0.5
+        this.steeringAmplitude = 0.38
         this.engineForceAmplitude = 300
         this.boostMultiplier = 2
         this.topSpeed = 5
@@ -29,14 +29,14 @@ export class PhysicsVehicle
         this.direction = this.forward.clone()
         this.speed = 0
         this.suspensionsHeights = {
-            low: 0.88,
-            mid: 1.23,
-            high: 1.63
+            low: 0.66,
+            mid: 0.80,
+            high: 0.94
         }
         this.suspensionsStiffness = {
-            low: 20,
-            mid: 30,
-            high: 40
+            low: 30,
+            mid: 40,
+            high: 50
         }
 
         // Debug
@@ -90,12 +90,12 @@ export class PhysicsVehicle
         const object = this.game.objects.add(null, {
             type: 'dynamic',
             position: this.position,
-            friction: 0.4,
+            friction: 0.75,
             rotation: new THREE.Quaternion().setFromAxisAngle(new THREE.Euler(0, 1, 0), Math.PI * 0),
             colliders: [
-                { shape: 'cuboid', mass: 2.5, parameters: [ 1.3, 0.4, 0.85 ], position: { x: 0, y: -0.1, z: 0 }, centerOfMass: { x: 0, y: -0.5, z: 0 } }, // Main
-                { shape: 'cuboid', mass: 0, parameters: [ 0.5, 0.15, 0.65 ], position: { x: 0, y: 0.4, z: 0 } }, // Top
-                { shape: 'cuboid', mass: 0, parameters: [ 1.5, 0.5, 0.9 ], position: { x: 0.1, y: -0.2, z: 0 }, category: 'bumper' }, // Bumper
+                { shape: 'cuboid', mass: 18, parameters: [ 2.15, 0.72, 0.98 ], position: { x: 0, y: -0.12, z: 0 }, centerOfMass: { x: 0, y: -0.48, z: 0 } }, // G-Class chassis
+                { shape: 'cuboid', mass: 0, parameters: [ 1.62, 0.46, 0.91 ], position: { x: 0.05, y: 0.58, z: 0 } }, // Cabin
+                { shape: 'cuboid', mass: 0, parameters: [ 2.35, 0.25, 1.05 ], position: { x: 0.08, y: -0.48, z: 0 }, category: 'bumper' }, // Bumpers
             ],
             canSleep: false,
             waterGravityMultiplier: 0,
@@ -138,17 +138,17 @@ export class PhysicsVehicle
 
         // Settings
         this.wheels.settings = {
-            offset: { x: 0.90, y: 0, z: 0.75 },
-            radius: 0.4,
+            offset: { x: 1.55, y: 0, z: 0.96 },
+            radius: 0.48,
             directionCs: { x: 0, y: -1, z: 0 },
             axleCs: { x: 0, y: 0, z: 1 },
-            frictionSlip: 0.9,
-            maxSuspensionForce: 150,
-            maxSuspensionTravel: 2,
-            sideFrictionStiffness: 3,
-            suspensionCompression: 10,
-            suspensionRelaxation: 2.7,
-            suspensionStiffness: 25,
+            frictionSlip: 1.25,
+            maxSuspensionForce: 600,
+            maxSuspensionTravel: 0.62,
+            sideFrictionStiffness: 5.5,
+            suspensionCompression: 22,
+            suspensionRelaxation: 7,
+            suspensionStiffness: 40,
         }
 
         this.wheels.updateSettings = () =>
