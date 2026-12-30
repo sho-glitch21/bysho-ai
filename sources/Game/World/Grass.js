@@ -68,17 +68,18 @@ export class Grass
                 const positionX = fragmentX + (Math.random() - 0.5) * this.fragmentSize
                 const positionZ = fragmentZ + (Math.random() - 0.5) * this.fragmentSize
                 // Keep the BYSHO launch platform clear of procedural grass.
-                if(Math.hypot(positionX - this.spawnCenter.x, positionZ - this.spawnCenter.z) < 12)
-                    continue
+                const insideLaunchArea = Math.hypot(positionX - this.spawnCenter.x, positionZ - this.spawnCenter.z) < 12
+                const bladeX = insideLaunchArea ? 100000 : positionX
+                const bladeZ = insideLaunchArea ? 100000 : positionZ
 
-                position[i6    ] = positionX
-                position[i6 + 1] = positionZ
+                position[i6    ] = bladeX
+                position[i6 + 1] = bladeZ
 
-                position[i6 + 2] = positionX
-                position[i6 + 3] = positionZ
+                position[i6 + 2] = bladeX
+                position[i6 + 3] = bladeZ
 
-                position[i6 + 4] = positionX
-                position[i6 + 5] = positionZ
+                position[i6 + 4] = bladeX
+                position[i6 + 5] = bladeZ
 
                 // Randomness
                 heightRandomness[i3    ] = Math.random()
