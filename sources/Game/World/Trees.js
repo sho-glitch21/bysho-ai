@@ -19,7 +19,12 @@ export class Trees
         }
 
         this.visual = visual
-        this.references = references
+        const spawn = this.game.respawns.getDefault().position
+        this.references = references.filter((reference) =>
+        {
+            const distance = Math.hypot(reference.position.x - spawn.x, reference.position.z - spawn.z)
+            return distance > 12
+        })
         this.colorA = colorA
         this.colorB = colorB
 
