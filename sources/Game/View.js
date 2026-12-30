@@ -391,7 +391,7 @@ export class View
 
     setCameras()
     {
-        this.camera = new THREE.PerspectiveCamera(25, this.game.viewport.ratio, 0.1, 200)
+        this.camera = new THREE.PerspectiveCamera(38, this.game.viewport.ratio, 0.1, 240)
         this.camera.position.setFromSphericalCoords(this.spherical.radius.current, this.spherical.phi, this.spherical.theta)
 
         this.defaultCamera = this.camera.clone()
@@ -702,21 +702,22 @@ export class View
             this.zoom.smoothedRatio = lerp(this.zoom.smoothedRatio, this.zoom.ratio, this.game.ticker.delta * 10)
         }
 
-        // Radius
-        const radiusMax = this.spherical.radius.edges.max + this.ratioOverflow * this.spherical.radius.nonIdealRatioOffset
-        this.spherical.radius.current = lerp(this.spherical.radius.edges.min, radiusMax, 1 - this.zoom.smoothedRatio)
-        this.spherical.offset.setFromSphericalCoords(this.spherical.radius.current, this.spherical.phi, this.spherical.theta)
+        // Low third-person chase camera, following the vehicle's heading.
+        // Keep the existing camera instances, renderer, and physics bindings intact.
+        const physicalVehicle = this.game.physicalVehicle
+        const chaseTarget = physicalVehicle.position.clone()
+        const chaseForward = physicalVehicle.forward.clone().setY(0).normalize()
+        const chaseOffset = chaseForward.clone().multiplyScalar(-9.5).add(new THREE.Vector3(0, 3.35, 0))
+        const chasePosition = chaseTarget.clone().add(chaseOffset)
 
-        // Position
-        this.position.copy(this.focusPoint.smoothedPosition).add(this.spherical.offset)
-
-        // Default camera position
+        this.position.copy(chasePosition)
         this.delta = this.position.clone().sub(this.defaultCamera.position)
-        this.defaultCamera.position.copy(this.position)
+        this.defaultCamera.position.lerp(this.position, Math.min(1, this.game.ticker.delta * 5.5))
 
-        // Default camera look at and roll
+        // Aim slightly ahead of the bonnet for a cinematic road view.
+        const chaseLookTarget = chaseTarget.clone().add(chaseForward.multiplyScalar(2.1)).add(new THREE.Vector3(0, 1.05, 0))
         this.defaultCamera.rotation.set(0, 0, 0)
-        this.defaultCamera.lookAt(this.focusPoint.smoothedPosition)
+        this.defaultCamera.lookAt(chaseLookTarget)
 
         this.roll.velocity = - this.roll.value * this.roll.pullStrength * this.game.ticker.deltaScaled
         this.roll.speed += this.roll.velocity
