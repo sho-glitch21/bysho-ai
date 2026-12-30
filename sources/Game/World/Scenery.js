@@ -15,8 +15,15 @@ export class Scenery
 
         // Set SUL before objects are added so their visual and physics transforms start together.
         this.removeSulMeshes(model)
+        const introCenter = this.game.respawns.getDefault().position
         for(const child of model)
         {
+            const distanceFromIntro = Math.hypot(child.position.x - introCenter.x, child.position.z - introCenter.z)
+            if(distanceFromIntro < 5.2)
+            {
+                child.removeFromParent()
+                continue
+            }
             // Add
             if(typeof child.userData.prevent === 'undefined' || child.userData.prevent === false)
             {
