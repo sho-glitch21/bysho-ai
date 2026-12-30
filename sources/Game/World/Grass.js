@@ -14,6 +14,7 @@ export class Grass
         this.size = halfExtent * 2
         this.count = this.subdivisions * this.subdivisions
         this.fragmentSize = this.size / this.subdivisions
+        this.spawnCenter = this.game.respawns.getDefault().position
 
         this.surface = this.size * this.size
         this.surfaceIdeal = 2000
@@ -66,6 +67,9 @@ export class Grass
                 // Center of the blade
                 const positionX = fragmentX + (Math.random() - 0.5) * this.fragmentSize
                 const positionZ = fragmentZ + (Math.random() - 0.5) * this.fragmentSize
+                // Keep the BYSHO launch platform clear of procedural grass.
+                if(Math.hypot(positionX - this.spawnCenter.x, positionZ - this.spawnCenter.z) < 12)
+                    continue
 
                 position[i6    ] = positionX
                 position[i6 + 1] = positionZ
