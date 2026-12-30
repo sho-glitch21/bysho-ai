@@ -48,10 +48,12 @@ export class Flowers
     {
         this.transformMatrices = []
 
-        let i = 0
+        const spawn = this.game.respawns.getDefault().position
         for(const reference of this.game.resources.flowersReferencesModel.scene.children)
         {
             const clusterPosition = reference.position
+            if(Math.hypot(clusterPosition.x - spawn.x, clusterPosition.z - spawn.z) < 12)
+                continue
 
             const clusterCount = 3 + Math.floor(rng() * 8)
             // const clusterCount = 1
@@ -75,7 +77,6 @@ export class Flowers
 
                 this.transformMatrices.push(object.matrix)
             }
-            i++
         }
     }
 

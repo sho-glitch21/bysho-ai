@@ -11,7 +11,13 @@ export class Bushes
 
         this.colorANode = uniform(color('#b4b536'))
         this.colorBNode = uniform(color('#d8cf3b'))
-        this.foliage = new Foliage(this.game.resources.bushesReferences.scene.children, this.colorANode, this.colorBNode)
+        const spawn = this.game.respawns.getDefault().position
+        const references = this.game.resources.bushesReferences.scene.children.filter((reference) =>
+        {
+            const distance = Math.hypot(reference.position.x - spawn.x, reference.position.z - spawn.z)
+            return distance > 12
+        })
+        this.foliage = new Foliage(references, this.colorANode, this.colorBNode)
 
         // Debug
         if(this.game.debug.active)
