@@ -5,6 +5,8 @@ import { Modals } from './Modals.js'
 import { CircuitArea } from './World/Areas/CircuitArea.js'
 import { LabArea } from './World/Areas/LabArea.js'
 
+// Only active BYSHO areas are registered as closable experiences.
+
 export class ClosingManager
 {
     constructor()
